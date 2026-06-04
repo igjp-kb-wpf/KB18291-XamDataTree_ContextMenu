@@ -1,0 +1,44 @@
+<Window x:Class="XamDataTree_ContextMenu.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ig="http://schemas.infragistics.com/xaml"
+        xmlns:local="clr-namespace:XamDataTree_ContextMenu"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="400">
+    <Grid>
+        <ig:XamDataTree x:Name="xamDataTree1" ItemsSource="{Binding TreeSource}" PreviewMouseRightButtonDown="xamDataTree1_PreviewMouseRightButtonDown" >
+            <ig:XamDataTree.Resources>
+                <Style TargetType="{x:Type ig:XamDataTreeNodeControl}">
+                    <Setter Property="ig:ContextMenuService.Manager">
+                        <Setter.Value>
+                            <ig:ContextMenuManager>
+                                <ig:ContextMenuManager.ContextMenu>
+                                    <ig:XamContextMenu Placement="AlignedToTheRight">
+                                        <ig:XamMenuItem 
+                                            Header="Menu 1"
+                                            Command="{Binding Path=Node.NodeLayout.Tree.DataContext.MyCommand1}" 
+                                            CommandParameter="{Binding Path=Node}" />
+                                    </ig:XamContextMenu>
+                                </ig:ContextMenuManager.ContextMenu>
+                            </ig:ContextMenuManager>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ig:XamDataTree.Resources>
+            <ig:XamDataTree.GlobalNodeLayouts>
+                <ig:NodeLayout 
+                    Key="parent" 
+                    TargetTypeName="PClass" 
+                    DisplayMemberPath="ParentName">
+                </ig:NodeLayout>
+                <ig:NodeLayout
+                    Key="children"
+                    TargetTypeName="CClass" 
+                    DisplayMemberPath="ChildName">
+                </ig:NodeLayout>
+            </ig:XamDataTree.GlobalNodeLayouts>
+        </ig:XamDataTree>
+    </Grid>
+</Window>
